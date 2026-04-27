@@ -70,7 +70,7 @@ Only `date`, `description`, and `amount` are required. If `category` is blank, t
 
 ## Portfolio Notes
 
-Strong next improvements:
+future features:
 
 - Add Plaid-style account connection mocks
 - Add Supabase auth and synced transaction storage
