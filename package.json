@@ -1,0 +1,20 @@
+{
+  "name": "personal-finance-dashboard",
+  "version": "1.0.0",
+  "description": "A portfolio-grade personal finance dashboard with CSV import, budgets, trends, and transaction analytics.",
+  "main": "src/financeCore.js",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 5175"
+  },
+  "keywords": [
+    "finance",
+    "budget",
+    "dashboard",
+    "csv",
+    "portfolio",
+    "javascript"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LedgerLens Finance Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">LedgerLens</p>
+        <h1>Personal Finance Dashboard</h1>
+      </div>
+      <div class="header-actions">
+        <button class="ghost-button" id="importButton" type="button">Import CSV</button>
+        <button class="ghost-button" id="exportButton" type="button">Export CSV</button>
+        <button class="primary-button" id="addTransactionButton" type="button">New Transaction</button>
+        <input class="visually-hidden" id="importFile" type="file" accept=".csv,text/csv">
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="toolbar" aria-label="Transaction filters">
+        <label>
+          <span>Month</span>
+          <select id="monthFilter"></select>
+        </label>
+        <label>
+          <span>Category</span>
+          <select id="categoryFilter"></select>
+        </label>
+        <label class="search-field">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Description, account, notes">
+        </label>
+      </section>
+
+      <section class="summary-grid" id="summaryGrid" aria-label="Monthly summary"></section>
+
+      <section class="dashboard-grid">
+        <section class="panel spending-panel" id="spendingPanel" aria-label="Spending by category"></section>
+        <section class="panel budget-panel" id="budgetPanel" aria-label="Budget status"></section>
+        <section class="panel trend-panel" id="trendPanel" aria-label="Cashflow trend"></section>
+        <section class="panel recurring-panel" id="recurringPanel" aria-label="Recurring transactions"></section>
+      </section>
+
+      <section class="table-section">
+        <div class="panel-heading">
+          <h2>Transactions</h2>
+          <button class="text-button" id="resetButton" type="button">Reset demo data</button>
+        </div>
+        <div class="table-wrap">
+          <table id="transactionTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <section class="empty-state" id="emptyState" hidden>
+          <h2>No transactions</h2>
+          <p>Adjust the filters or import a CSV.</p>
+        </section>
+      </section>
+    </main>
+
+    <dialog class="transaction-dialog" id="transactionDialog">
+      <form id="transactionForm" method="dialog">
+        <header class="dialog-header">
+          <h2>New Transaction</h2>
+          <button class="icon-button" id="closeDialog" type="button" aria-label="Close">x</button>
+        </header>
+
+        <div class="form-grid">
+          <label>
+            <span>Date</span>
+            <input name="date" type="date" required>
+          </label>
+          <label>
+            <span>Amount</span>
+            <input name="amount" type="number" step="0.01" required placeholder="-42.50">
+          </label>
+          <label class="wide-field">
+            <span>Description</span>
+            <input name="description" required maxlength="130">
+          </label>
+          <label>
+            <span>Category</span>
+            <select name="category"></select>
+          </label>
+          <label>
+            <span>Account</span>
+            <input name="account" maxlength="80" placeholder="Checking">
+          </label>
+          <label class="wide-field">
+            <span>Notes</span>
+            <textarea name="notes" rows="4"></textarea>
+          </label>
+        </div>
+
+        <footer class="dialog-actions">
+          <button class="ghost-button" id="cancelButton" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Save</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="src/financeCore.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
